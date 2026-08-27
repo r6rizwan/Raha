@@ -31,31 +31,17 @@
 
 ## Screenshots
 
-<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; text-align: center; margin: 20px 0;">
-<div>
-<img src="./screenshots/raha_login_EN:AR.jpeg" alt="Login Screen with Language Selection" />
-<p><strong>Login</strong> — Bilingual login with AR/EN language toggle</p>
-</div>
-<div>
-<img src="./screenshots/raha_Home_EN:AR.jpeg" alt="Home Screen with Recommendations" />
-<p><strong>Home</strong> — AI-personalized recommendations</p>
-</div>
-<div>
-<img src="./screenshots/raha_food_services.jpeg" alt="Food and Services Discovery" />
-<p><strong>Food & Services</strong> — Cuisine discovery and provider browsing</p>
-</div>
-</div>
+| Login | Home |
+| --- | --- |
+| <a href="./screenshots/raha_login_EN:AR.jpeg"><img src="./screenshots/raha_login_EN:AR.jpeg" width="260" alt="Login Screen with Language Selection" /></a><br><sub>Bilingual login with AR/EN language toggle</sub> | <a href="./screenshots/raha_Home_EN:AR.jpeg"><img src="./screenshots/raha_Home_EN:AR.jpeg" width="260" alt="Home Screen with Recommendations" /></a><br><sub>AI-personalized recommendations</sub> |
 
-<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; text-align: center; margin: 20px 0;">
-<div>
-<img src="./screenshots/raha_bookings_EN:AR.jpeg" alt="Bookings Screen" />
-<p><strong>Bookings</strong> — Booking history and management</p>
-</div>
-<div>
-<img src="./screenshots/raha_settings_EN:AR.jpeg" alt="Settings Screen with Language Toggle" />
-<p><strong>Settings</strong> — Profile and language preferences</p>
-</div>
-</div>
+| Food & Services | Bookings |
+| --- | --- |
+| <a href="./screenshots/raha_food_services.jpeg"><img src="./screenshots/raha_food_services.jpeg" width="260" alt="Food and Services Discovery" /></a><br><sub>Cuisine discovery and provider browsing</sub> | <a href="./screenshots/raha_bookings_EN:AR.jpeg"><img src="./screenshots/raha_bookings_EN:AR.jpeg" width="260" alt="Bookings Screen" /></a><br><sub>Booking history and management</sub> |
+
+| Settings | |
+| --- | --- |
+| <a href="./screenshots/raha_settings_EN:AR.jpeg"><img src="./screenshots/raha_settings_EN:AR.jpeg" width="260" alt="Settings Screen with Language Toggle" /></a><br><sub>Profile and language preferences</sub> | |
 
 ---
 
