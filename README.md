@@ -31,28 +31,28 @@
 
 ## Screenshots
 
-<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 20px 0;">
-<div style="flex: 1; min-width: 220px; text-align: center;">
-<img src="./screenshots/raha_login_EN:AR.jpeg" alt="Login Screen with Language Selection" width="280" />
+<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; text-align: center; margin: 20px 0;">
+<div>
+<img src="./screenshots/raha_login_EN:AR.jpeg" alt="Login Screen with Language Selection" />
 <p><strong>Login</strong> — Bilingual login with AR/EN language toggle</p>
 </div>
-<div style="flex: 1; min-width: 220px; text-align: center;">
-<img src="./screenshots/raha_Home_EN:AR.jpeg" alt="Home Screen with Recommendations" width="280" />
+<div>
+<img src="./screenshots/raha_Home_EN:AR.jpeg" alt="Home Screen with Recommendations" />
 <p><strong>Home</strong> — AI-personalized recommendations</p>
 </div>
-<div style="flex: 1; min-width: 220px; text-align: center;">
-<img src="./screenshots/raha_food_services.jpeg" alt="Food and Services Discovery" width="280" />
+<div>
+<img src="./screenshots/raha_food_services.jpeg" alt="Food and Services Discovery" />
 <p><strong>Food & Services</strong> — Cuisine discovery and provider browsing</p>
 </div>
 </div>
 
-<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 20px 0;">
-<div style="flex: 1; min-width: 220px; text-align: center;">
-<img src="./screenshots/raha_bookings_EN:AR.jpeg" alt="Bookings Screen" width="280" />
+<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; text-align: center; margin: 20px 0;">
+<div>
+<img src="./screenshots/raha_bookings_EN:AR.jpeg" alt="Bookings Screen" />
 <p><strong>Bookings</strong> — Booking history and management</p>
 </div>
-<div style="flex: 1; min-width: 220px; text-align: center;">
-<img src="./screenshots/raha_settings_EN:AR.jpeg" alt="Settings Screen with Language Toggle" width="280" />
+<div>
+<img src="./screenshots/raha_settings_EN:AR.jpeg" alt="Settings Screen with Language Toggle" />
 <p><strong>Settings</strong> — Profile and language preferences</p>
 </div>
 </div>
