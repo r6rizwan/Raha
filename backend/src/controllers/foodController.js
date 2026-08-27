@@ -13,6 +13,17 @@ function proxyPhotoUrl(req, photoName) {
   return `${protocol}://${host}/api/food/photo?name=${encodeURIComponent(photoName)}`;
 }
 
+function placeIdFromPhotoName(photoName) {
+  const match = /^places\/([^/]+)\/photos\//.exec(photoName || '');
+  return match?.[1] || null;
+}
+
+function sendPhoto(res, media) {
+  res.set('Content-Type', media.contentType);
+  res.set('Cache-Control', media.cacheControl);
+  res.send(media.buffer);
+}
+
 function serializeSpot(req, spotDoc) {
   const spot = spotDoc.toObject();
   const rawPhotos = Array.isArray(spot.rawGooglePlace?.photos)
@@ -56,9 +67,9 @@ exports.listFood = async (req, res, next) => {
 
 exports.getFoodSpot = async (req, res, next) => {
   try {
-    const spot = await FoodSpot.findById(req.params.id).select('-__v -rawGooglePlace');
+    const spot = await FoodSpot.findById(req.params.id).select('-__v');
     if (!spot) return res.status(404).json({ success: false, error: 'Food spot not found' });
-    res.json({ success: true, data: spot });
+    res.json({ success: true, data: serializeSpot(req, spot) });
   } catch (err) {
     next(err);
   }
@@ -66,7 +77,7 @@ exports.getFoodSpot = async (req, res, next) => {
 
 exports.getFoodPlaceDetails = async (req, res, next) => {
   try {
-    const spot = await FoodSpot.findById(req.params.id).select('-__v -rawGooglePlace');
+    const spot = await FoodSpot.findById(req.params.id).select('-__v');
     if (!spot) return res.status(404).json({ success: false, error: 'Food spot not found' });
     const place = await getPlaceDetails(spot.googlePlaceId);
     const host = req.get('host');
@@ -80,7 +91,7 @@ exports.getFoodPlaceDetails = async (req, res, next) => {
               `${protocol}://${host}/api/food/photo?name=${encodeURIComponent(photoName)}`,
           ),
         };
-    res.json({ success: true, data: { spot, place: placeWithProxyPhotos } });
+    res.json({ success: true, data: { spot: serializeSpot(req, spot), place: placeWithProxyPhotos } });
   } catch (err) {
     next(err);
   }
@@ -92,10 +103,16 @@ exports.getFoodPhoto = async (req, res, next) => {
     if (!photoName) {
       return res.status(400).json({ success: false, error: 'Photo name is required' });
     }
-    const media = await getPhotoMedia(photoName);
-    res.set('Content-Type', media.contentType);
-    res.set('Cache-Control', media.cacheControl);
-    res.send(media.buffer);
+    try {
+      return sendPhoto(res, await getPhotoMedia(photoName));
+    } catch (err) {
+      if (err.googleStatusCode !== 400) throw err;
+      const placeId = placeIdFromPhotoName(photoName);
+      const place = await getPlaceDetails(placeId);
+      const freshPhotoName = place?.photoNames?.[0];
+      if (!freshPhotoName) throw err;
+      return sendPhoto(res, await getPhotoMedia(freshPhotoName));
+    }
   } catch (err) {
     next(err);
   }

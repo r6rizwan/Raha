@@ -81,7 +81,13 @@ async function getPhotoMedia(photoName) {
   );
 
   if (!response.ok) {
-    throw new Error(`Google Places photo failed with ${response.status}`);
+    const body = await response.text();
+    const error = new Error(
+      `Google Places photo failed with ${response.status}: ${body}`,
+    );
+    error.statusCode = 502;
+    error.googleStatusCode = response.status;
+    throw error;
   }
 
   const contentType = response.headers.get('content-type') || '';

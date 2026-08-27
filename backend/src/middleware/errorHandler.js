@@ -9,5 +9,8 @@ const logger = winston.createLogger({
 
 module.exports = function errorHandler(err, req, res, next) {
   logger.error(err);
-  res.status(500).json({ success: false, error: 'Something went wrong' });
+  res.status(err.statusCode || 500).json({
+    success: false,
+    error: 'Something went wrong',
+  });
 };

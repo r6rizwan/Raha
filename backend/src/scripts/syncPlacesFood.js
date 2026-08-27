@@ -32,13 +32,6 @@ function districtFromAddress(address, city) {
   return parts[0] || city;
 }
 
-function photoUrls(place) {
-  return (place.photos || []).slice(0, 3).map((photo) => {
-    if (!photo.name) return null;
-    return `https://places.googleapis.com/v1/${photo.name}/media?maxHeightPx=600&maxWidthPx=900&key=${process.env.GOOGLE_PLACES_API_KEY}`;
-  }).filter(Boolean);
-}
-
 async function syncJob(job, { pageSize, city }) {
   const actualQuery = job.query.replace('{CITY}', city);
   const places = await searchText(actualQuery, { pageSize });
@@ -55,7 +48,7 @@ async function syncJob(job, { pageSize, city }) {
           districtTag: districtFromAddress(place.formattedAddress, city),
           rating: place.rating || 0,
           priceRange: priceRange(place.priceLevel),
-          photos: photoUrls(place),
+          photos: [],
           googlePlaceId: place.id,
           source: 'google_places',
           importedAt: new Date(),
