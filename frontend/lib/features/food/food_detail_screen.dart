@@ -90,7 +90,20 @@ class FoodDetailScreen extends ConsumerWidget {
                         fit: StackFit.expand,
                         children: [
                           if (heroPhoto != null)
-                            Image.network(heroPhoto, fit: BoxFit.cover)
+                            Image.network(
+                              heroPhoto,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Container(
+                                    color: primaryColor,
+                                    alignment: Alignment.center,
+                                    child: const Icon(
+                                      Icons.restaurant_rounded,
+                                      size: 64,
+                                      color: mintBgColor,
+                                    ),
+                                  ),
+                            )
                           else
                             Container(
                               color: primaryColor,

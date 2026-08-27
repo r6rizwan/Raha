@@ -207,15 +207,6 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
                                                         BorderRadius.circular(
                                                           10,
                                                         ),
-                                                    image:
-                                                        spot.photos.isNotEmpty
-                                                        ? DecorationImage(
-                                                            image: NetworkImage(
-                                                              spot.photos.first,
-                                                            ),
-                                                            fit: BoxFit.cover,
-                                                          )
-                                                        : null,
                                                   ),
                                                   alignment: Alignment.center,
                                                   child: spot.photos.isEmpty
@@ -225,7 +216,30 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
                                                           color: primaryColor,
                                                           size: 20,
                                                         )
-                                                      : null,
+                                                      : ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                10,
+                                                              ),
+                                                          child: Image.network(
+                                                            spot.photos.first,
+                                                            width: 72,
+                                                            height: 72,
+                                                            fit: BoxFit.cover,
+                                                            errorBuilder:
+                                                                (
+                                                                  context,
+                                                                  error,
+                                                                  stackTrace,
+                                                                ) => const Icon(
+                                                                  Icons
+                                                                      .restaurant_rounded,
+                                                                  color:
+                                                                      primaryColor,
+                                                                  size: 20,
+                                                                ),
+                                                          ),
+                                                        ),
                                                 ),
                                                 const SizedBox(width: 14),
 

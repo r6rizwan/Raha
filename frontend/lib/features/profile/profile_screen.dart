@@ -264,9 +264,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
           _buildLanguageSelectorCard(
             isArabic: isArabic,
-            onSelectEnglish: () =>
-                ref.read(localeProvider.notifier).setEnglish(),
-            onSelectArabic: () => ref.read(localeProvider.notifier).setArabic(),
+            onToggle: () {
+              final localeNotifier = ref.read(localeProvider.notifier);
+              if (isArabic) {
+                localeNotifier.setEnglish();
+              } else {
+                localeNotifier.setArabic();
+              }
+            },
           ),
           _buildSettingsTile(
             icon: Icons.payment_rounded,
@@ -322,14 +327,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Widget _buildLanguageSelectorCard({
     required bool isArabic,
-    required VoidCallback onSelectEnglish,
-    required VoidCallback onSelectArabic,
+    required VoidCallback onToggle,
   }) {
     final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
             width: 44,
@@ -357,36 +361,47 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     color: textColor,
                   ),
                 ),
-                const SizedBox(height: 10),
-                Container(
-                  height: 42,
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    color: backgroundColor,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: borderColor),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _LanguageOption(
-                          label: 'English',
-                          isSelected: !isArabic,
-                          onTap: onSelectEnglish,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: _LanguageOption(
-                          label: 'العربية',
-                          isSelected: isArabic,
-                          onTap: onSelectArabic,
-                        ),
-                      ),
-                    ],
+                const SizedBox(height: 3),
+                Text(
+                  l10n.chooseLanguage,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: mutedColor,
                   ),
                 ),
               ],
+            ),
+          ),
+          Semantics(
+            button: true,
+            label:
+                '${l10n.chooseLanguage}: '
+                '${isArabic ? l10n.english : l10n.arabic}',
+            child: InkWell(
+              onTap: onToggle,
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: primaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: primaryColor.withValues(alpha: 0.25),
+                  ),
+                ),
+                child: Text(
+                  isArabic ? 'EN' : 'AR',
+                  style: const TextStyle(
+                    color: primaryColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
             ),
           ),
         ],
@@ -782,49 +797,5 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       default:
         return {'bg': const Color(0xFFF0F4F8), 'text': textColor};
     }
-  }
-}
-
-class _LanguageOption extends StatelessWidget {
-  const _LanguageOption({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: isSelected
-                ? _ProfileScreenState.primaryColor
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: isSelected
-                  ? _ProfileScreenState.whiteTextColor
-                  : _ProfileScreenState.mutedColor,
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }

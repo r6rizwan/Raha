@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import '../../core/errors/failures.dart';
 import '../models/user_model.dart';
 import '../services/api_service.dart';
+import 'providers.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepository(ref.read(apiServiceProvider)),
@@ -16,6 +17,13 @@ final userProfileProvider =
 class UserProfileNotifier extends AsyncNotifier<UserModel?> {
   @override
   Future<UserModel?> build() async {
+    // Rebuild after sign-in/sign-up so a newly authenticated user is checked
+    // for a profile and routed to onboarding when one does not exist.
+    final authState = ref.watch(authStateProvider);
+    if (!authState.hasValue) return null;
+    final auth = authState.value;
+    if (auth == null) return null;
+
     // Give the backend a moment to respond — especially important on first
     // sign-in when the Render server may be waking from sleep.
     await Future.delayed(const Duration(milliseconds: 800));

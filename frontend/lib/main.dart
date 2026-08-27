@@ -22,7 +22,9 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         // Seed the notifier with the persisted locale read before runApp.
-        localeProvider.overrideWith(() => SeedableLocaleNotifier(initialLocale)),
+        localeProvider.overrideWith(
+          () => SeedableLocaleNotifier(initialLocale),
+        ),
       ],
       child: const RahaApp(),
     ),
@@ -33,6 +35,7 @@ class RahaApp extends ConsumerWidget {
   const RahaApp({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+    debugShowCheckedModeBanner: false,
     onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
     theme: AppTheme.light,
     locale: ref.watch(localeProvider),

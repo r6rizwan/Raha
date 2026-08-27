@@ -17,6 +17,7 @@ Flutter mobile app for Raha. It helps expats discover home-style food, book serv
 - Branded splash screen and launcher icons
 - Offline support with cached read fallback in Flutter repositories
 - Arabic and English support with locale switching
+- Language selection available before login and in Profile settings
 - RTL support for Arabic
 - Portrait-only mobile experience
 

@@ -21,6 +21,8 @@ Raha should become the go-to mobile companion for expat professionals in the UAE
 - **Arabic AI recommendations — Gemini prompts dynamically switch language** ✓
 - Localized Arabic fallback recommendation cards ✓
 - Arabic Home screen polish for mixed-language content, localized service labels, and improved RTL presentation
+- Pre-login and Profile language selection with persisted English/Arabic preferences
+- Reliable onboarding routing for newly created accounts
 - Portrait-only app behavior across Flutter and iOS configuration
 - iOS Firebase client setup integrated into the Xcode project bundle
 - iOS status bar visibility restored and landscape support removed

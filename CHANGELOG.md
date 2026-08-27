@@ -2,6 +2,12 @@
 
 All notable changes to Raha should be documented in this file.
 
+## v1.1.5
+
+- Added language selection to the login screen so users can choose English or Arabic before signing in
+- Added a compact initials-based language toggle with accessibility labels in Profile settings
+- Fixed new users bypassing onboarding after signup by reloading their profile when authentication changes
+
 ## v1.1.4
 
 - Added explicit support for four selectable cities: Dubai, Abu Dhabi, Riyadh, and Jeddah
