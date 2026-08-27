@@ -31,17 +31,20 @@
 
 ## Screenshots
 
-| Login | Home |
-| --- | --- |
-| <a href="./screenshots/raha_login_EN:AR.jpeg"><img src="./screenshots/raha_login_EN:AR.jpeg" width="260" alt="Login Screen with Language Selection" /></a><br><sub>Bilingual login with AR/EN language toggle</sub> | <a href="./screenshots/raha_Home_EN:AR.jpeg"><img src="./screenshots/raha_Home_EN:AR.jpeg" width="260" alt="Home Screen with Recommendations" /></a><br><sub>AI-personalized recommendations</sub> |
+| Login | Home | Food & Services |
+| --- | --- | --- |
+| <a href="./screenshots/raha_login_EN:AR.jpeg"><img src="./screenshots/raha_login_EN:AR.jpeg" width="220" alt="Login Screen with Language Selection" /></a><br><sub>Login</sub> | <a href="./screenshots/raha_Home_EN:AR.jpeg"><img src="./screenshots/raha_Home_EN:AR.jpeg" width="220" alt="Home Screen with Recommendations" /></a><br><sub>Home</sub> | <a href="./screenshots/raha_food_services.jpeg"><img src="./screenshots/raha_food_services.jpeg" width="220" alt="Food and Services Discovery" /></a><br><sub>Food & Services</sub> |
 
-| Food & Services | Bookings |
-| --- | --- |
-| <a href="./screenshots/raha_food_services.jpeg"><img src="./screenshots/raha_food_services.jpeg" width="260" alt="Food and Services Discovery" /></a><br><sub>Cuisine discovery and provider browsing</sub> | <a href="./screenshots/raha_bookings_EN:AR.jpeg"><img src="./screenshots/raha_bookings_EN:AR.jpeg" width="260" alt="Bookings Screen" /></a><br><sub>Booking history and management</sub> |
+<details>
+<summary>More screenshots</summary>
 
-| Settings | |
+<br>
+
+| Bookings | Settings |
 | --- | --- |
-| <a href="./screenshots/raha_settings_EN:AR.jpeg"><img src="./screenshots/raha_settings_EN:AR.jpeg" width="260" alt="Settings Screen with Language Toggle" /></a><br><sub>Profile and language preferences</sub> | |
+| <a href="./screenshots/raha_bookings_EN:AR.jpeg"><img src="./screenshots/raha_bookings_EN:AR.jpeg" width="240" alt="Bookings Screen" /></a><br><sub>Bookings</sub> | <a href="./screenshots/raha_settings_EN:AR.jpeg"><img src="./screenshots/raha_settings_EN:AR.jpeg" width="240" alt="Settings Screen with Language Toggle" /></a><br><sub>Settings</sub> |
+
+</details>
 
 ---
 
