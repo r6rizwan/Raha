@@ -18,7 +18,7 @@ async function getRecommendations({ nationality, city, neighbourhood, interests,
   const fallback = isArabic ? FALLBACK_AR : FALLBACK_EN;
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.6-flash' });
     const prompt = `You are a local concierge for expats in ${city}, UAE.
 User is from ${nationality}, lives in ${neighbourhood || city}, interested in: ${(interests || []).join(', ') || 'general lifestyle'}.
 
