@@ -35,6 +35,17 @@ Raha should become the go-to mobile companion for expat professionals in the UAE
 - Improve empty, loading, and error states across all major screens
 - Tune recommendation quality and reduce fallback usage where possible
 
+## Execution Plan
+
+Work through these phases sequentially, completing and verifying each phase before starting the next. Each phase includes implementation, relevant tests or checks, and a summary of the changes.
+
+1. **Core UX reliability** — Review the main user flows and improve inconsistent loading, empty, and error states. Verify the affected flows with focused tests.
+2. **Discovery and preferences** — Make onboarding preferences useful throughout the app, then improve food and service search, filtering, and city/neighbourhood discovery.
+3. **Recommendation quality** — Improve how recommendations use profile context, their variety and explanations, and how the app handles AI failures.
+4. **Saved items** — Add persistent save/unsave for food spots and providers, plus a screen to revisit them.
+5. **Booking lifecycle** — Improve cancellation and add rescheduling, then add notifications that reflect booking updates and reminders.
+6. **Provider details and local coverage** — Improve service scope, pricing clarity, trust information, and city-specific content.
+
 ## Next
 
 - Saved food spots and saved service providers
